@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Web App - Probabilidad y Estadística</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Tu CSS -->
+    <link rel="stylesheet" href="custom.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header>
+    <h1>Aplicación Web - Probabilidad y Estadística</h1>
+</header>
+
+<nav>
+    <a href="#datos">Datos</a>
+    <a href="#estadistica">Estadística</a>
+    <a href="#graficas">Gráficas</a>
+    <a href="#probabilidad">Probabilidad</a>
+    <a href="#reglaMultiplicativa">Regla Multiplicativa</a>
+    <a href="#permutaciones">Permutaciones</a>
+</nav>
+
+<main>
+
+<!-- INGRESO DE DATOS -->
+<section id="datos">
+    <h3>Ingreso de Datos</h3>
+
+    <textarea id="inputDatos" rows="4"
+        placeholder="Ejemplo: 5,7,10,3,8,6,9,4,2,1"></textarea>
+
+    <br><br>
+
+    <button onclick="calcularEstadisticas()">Procesar Datos</button>
+    <button onclick="generarAleatorios()">Generar Aleatorios</button>
+
+    <p><strong>Datos actuales:</strong></p>
+    <div id="datosMostrados">Sin datos</div>
+</section>
+
+<!-- ESTADÍSTICA -->
+<section id="estadistica">
+    <h3>Estadística Descriptiva</h3>
+
+    <p>Media: <span id="media">0</span></p>
+    <p>Mediana: <span id="mediana">0</span></p>
+    <p>Moda: <span id="moda">0</span></p>
+    <p>Rango: <span id="rango">0</span></p>
+    <p>Varianza: <span id="varianza">0</span></p>
+    <p>Desviación: <span id="desviacion">0</span></p>
+
+    <h4>Tabla de Frecuencias</h4>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Valor</th>
+                <th>f</th>
+                <th>Fa</th>
+                <th>fr</th>
+                <th>%</th>
+            </tr>
+        </thead>
+        <tbody id="tablaFrecuencias"></tbody>
+    </table>
+</section>
+
+<!-- GRAFICAS -->
+<section id="graficas">
+    <h3>Gráficas</h3>
+
+    <canvas id="barras"></canvas>
+    <canvas id="histograma"></canvas>
+    <canvas id="poligono"></canvas>
+    <canvas id="ojiva"></canvas>
+    <canvas id="pareto"></canvas>
+</section>
+
+<!-- PROBABILIDAD -->
+<section id="probabilidad">
+    <h3>Probabilidad</h3>
+
+    <input type="number" id="totalCasos" placeholder="Total de casos">
+    <input type="number" id="casosFavorables" placeholder="Casos favorables">
+
+    <button onclick="calcularProbabilidad()">Calcular</button>
+
+    <p>P(A): <span id="probSimple"></span></p>
+    <p>Complemento: <span id="probComplemento"></span></p>
+</section>
+
+<!-- REGLA MULTIPLICATIVA -->
+<section id="reglaMultiplicativa">
+    <h3>Regla Multiplicativa</h3>
+
+    <input type="number" step="0.01" id="probA" placeholder="Probabilidad A">
+    <input type="number" step="0.01" id="probB" placeholder="Probabilidad B">
+
+    <button onclick="calcularMultiplicacion(); dibujarArbol();">
+        Calcular
+    </button>
+
+    <p>P(A ∩ B): <span id="resultadoMultiplicacion"></span></p>
+
+    <canvas id="arbolCanvas" width="750" height="300"></canvas>
+</section>
+
+<!-- PERMUTACIONES -->
+<section id="permutaciones">
+    <h3>Permutaciones y Combinaciones</h3>
+
+    <input type="number" id="nPerm" placeholder="n">
+    <input type="number" id="rPerm" placeholder="r">
+
+    <button onclick="calcularPermComb()">Calcular</button>
+
+    <p>Permutaciones: <span id="resultadoPerm"></span></p>
+    <p>Combinaciones: <span id="resultadoComb"></span></p>
+</section>
+
+</main>
+
+<footer>
+    <p> Práctica WebApp - Probabilidad y Estadística - Melanie Ayuso Molina 2A-DSM</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
